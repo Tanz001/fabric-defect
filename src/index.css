@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07090D;
+  --color-surface: #0D1118;
+  --color-surface-elevated: #121824;
+  --color-ivory: #EDEBE6;
+  --color-muted: #8B95A5;
+  --color-cyan-scan: #22E4FF;
+  --color-amber-warn: #FFB020;
+  --color-signal-red: #FF4D5E;
+  --color-emerald-pass: #2BE3A0;
+
+  --font-display: "Clash Display", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #07090D;
+    color: #EDEBE6;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #07090D;
+    color: #EDEBE6;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #22E4FF;
+    outline-offset: 2px;
+  }
+}
+
+/* Fine woven warp/weft thread-grid background */
+.weave-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(237, 235, 230, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 235, 230, 0.032) 1px, transparent 1px),
+    linear-gradient(to right, rgba(34, 228, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 228, 255, 0.018) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+/* Faint film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* Glass panel surface with soft inner glow */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(18, 24, 36, 0.78) 0%, rgba(10, 14, 21, 0.86) 100%);
+  border: 1px solid rgba(237, 235, 230, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(237, 235, 230, 0.07),
+    0 24px 64px -28px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Outlined editorial marquee text */
+.marquee-stroke {
+  -webkit-text-stroke: 1.25px rgba(237, 235, 230, 0.28);
+  color: transparent;
+  transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1), -webkit-text-stroke-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marquee-stroke:hover {
+  color: rgba(34, 228, 255, 0.14);
+  -webkit-text-stroke-color: rgba(34, 228, 255, 0.85);
+}
+
+/* Animated dashed upload border */
+@keyframes dash-march {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-dash-march {
+  animation: dash-march 1.8s linear infinite;
+}
+
+/* Scanner sweep keyframe */
+@keyframes scan-beam-y {
+  0% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(1050%);
+  }
+}
+
+/* Subtle custom range slider */
+input[type="range"].loom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(237, 235, 230, 0.12);
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].loom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #22E4FF;
+  border: 2px solid #07090D;
+  box-shadow: 0 0 12px rgba(34, 228, 255, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].loom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Hide system cursor only when custom reticle cursor is mounted on fine-pointer desktop */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

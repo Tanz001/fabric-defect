@@ -1,0 +1,6 @@
+{
+  "name": "LoomSight",
+  "description": "AI-powered fabric defect detection and optical textile quality inspection system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
